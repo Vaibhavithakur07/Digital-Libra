@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Pigmy - Add customer</title>
+  <link rel="stylesheet" href="add-customer.css">
+</head>
+<body>
+  <main class="page">
+    <a href="dashboard.html" class="back">Back to dashboard</a>
+    <h1>Add customer</h1>
+
+    <div class="tabs" role="group" aria-label="Customer type">
+      <button type="button" class="tab active" id="tabNew" aria-pressed="true">New customer</button>
+      <button type="button" class="tab" id="tabOld" aria-pressed="false">Old customer</button>
+    </div>
+
+    <form class="card" id="customerForm" novalidate>
+      <div class="grid">
+
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" maxlength="80" autocomplete="off">
+          <small class="field-error" data-for="fullName"></small>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile number</label>
+          <input type="text" id="mobile" inputmode="numeric" maxlength="10" autocomplete="off">
+          <small class="field-error" data-for="mobile"></small>
+        </div>
+
+        <div class="field">
+          <label for="address">Address</label>
+          <input type="text" id="address" maxlength="150" autocomplete="off">
+          <small class="field-error" data-for="address"></small>
+        </div>
+
+        <div class="field">
+          <label for="idType">ID proof type</label>
+          <select id="idType">
+            <option value="">Select ID proof</option>
+            <option value="aadhaar">Aadhaar card</option>
+            <option value="pan">PAN card</option>
+            <option value="voter">Voter ID</option>
+            <option value="dl">Driving licence</option>
+            <option value="passport">Passport</option>
+          </select>
+          <small class="field-error" data-for="idType"></small>
+        </div>
+
+        <div class="field">
+          <label for="idProof">ID proof number</label>
+          <input type="text" id="idProof" maxlength="20" autocomplete="off" disabled>
+          <small class="field-error" data-for="idProof"></small>
+        </div>
+
+        <div class="field">
+          <label for="nominee">Nominee name</label>
+          <input type="text" id="nominee" maxlength="80" autocomplete="off">
+          <small class="field-error" data-for="nominee"></small>
+        </div>
+
+        <div class="field">
+          <label for="nomineeRelation">Nominee relation</label>
+          <select id="nomineeRelation">
+            <option value="">Select relation</option>
+            <option>Spouse</option>
+            <option>Son</option>
+            <option>Daughter</option>
+            <option>Father</option>
+            <option>Mother</option>
+            <option>Brother</option>
+            <option>Sister</option>
+            <option>Other</option>
+          </select>
+          <small class="field-error" data-for="nomineeRelation"></small>
+        </div>
+
+        <div class="field">
+          <label for="accountNo">Account number</label>
+          <input type="text" id="accountNo" maxlength="10" autocomplete="off">
+          <small class="field-error" data-for="accountNo"></small>
+        </div>
+
+        <div class="field">
+          <label for="dailyAmount">Daily amount (₹)</label>
+          <input type="text" id="dailyAmount" inputmode="numeric" maxlength="7" autocomplete="off">
+          <small class="field-error" data-for="dailyAmount"></small>
+        </div>
+
+        <div class="field">
+          <label for="startDate">Start date</label>
+          <input type="date" id="startDate">
+          <small class="field-error" data-for="startDate"></small>
+        </div>
+
+        <div class="field">
+          <label for="duration">Duration (months)</label>
+          <input type="text" id="duration" inputmode="numeric" maxlength="3" value="12" autocomplete="off">
+          <small class="field-error" data-for="duration"></small>
+        </div>
+
+        <div class="field old-only" hidden>
+          <label for="oldAccountNo">Old account number</label>
+          <input type="text" id="oldAccountNo" maxlength="20" autocomplete="off">
+          <small class="field-error" data-for="oldAccountNo"></small>
+        </div>
+
+        <div class="field old-only" hidden>
+          <label for="balanceSoFar">Balance so far (₹)</label>
+          <input type="text" id="balanceSoFar" inputmode="numeric" maxlength="9" autocomplete="off">
+          <small class="field-error" data-for="balanceSoFar"></small>
+        </div>
+
+        <div class="field old-only" hidden>
+          <label for="balanceAsOn">Balance as on</label>
+          <input type="date" id="balanceAsOn">
+          <small class="field-error" data-for="balanceAsOn"></small>
+        </div>
+
+      </div>
+
+      <p class="form-msg" id="formMsg" role="alert" aria-live="polite"></p>
+    </form>
+
+    <button type="submit" form="customerForm" class="save-btn" id="saveBtn">Save customer</button>
+  </main>
+
+  <script src="add-customer.js"></script>
+</body>
+</html>

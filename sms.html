@@ -1,0 +1,57 @@
+
+<!-- SMS / WhatsApp Receipt Popup -->
+<div class="sms-overlay" id="smsModal" hidden>
+
+  <div class="sms-box">
+
+    <button type="button" class="sms-close" id="smsX">
+      &times;
+    </button>
+
+    <div class="sms-header">
+      <div class="sms-icon">✉</div>
+      <h2 id="smsTitle">Send Transaction Receipt</h2>
+      <p id="smsSub">Digital Libra - Customer Notification</p>
+    </div>
+
+    <div class="sms-content">
+
+      <label for="smsPhone">Mobile Number</label>
+      <input
+        type="tel"
+        id="smsPhone"
+        maxlength="10"
+        placeholder="Enter 10-digit mobile number"
+      >
+
+      <label for="smsPreview">Message Preview</label>
+      <textarea
+        id="smsPreview"
+        rows="6"
+        readonly
+        placeholder="Your transaction receipt will appear here..."
+      ></textarea>
+
+      <label for="smsLang">Select Language</label>
+      <select id="smsLang">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="mr">Marathi</option>
+      </select>
+
+      <button type="button" class="sms-btn sms-send" id="smsSend">
+        SEND SMS
+      </button>
+
+      <button type="button" class="sms-btn sms-wa" id="smsWa">
+        SEND ON WHATSAPP
+      </button>
+
+    </div>
+
+    <div class="sms-footer">
+      Secure Customer Transaction Notification
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Libra - Withdraw</title>
+    <link rel="stylesheet" href="withdraw.css">
+</head>
+
+<body>
+
+    <main class="page">
+
+        <a href="passbook.html" class="back-link">
+            ← Back to passbook
+        </a>
+
+        <!-- Withdrawal Header -->
+        <section class="hero">
+            <div>
+                <h1>Withdraw</h1>
+                <p id="accountInfo">A/c —</p>
+            </div>
+
+            <div class="hero-balance">
+                <span>Available balance</span>
+                <strong id="availableBalance">₹0</strong>
+            </div>
+        </section>
+
+        <div class="main-grid">
+
+            <!-- Withdrawal Form -->
+            <section class="card">
+
+                <h2>Withdrawal details</h2>
+
+                <form id="withdrawForm">
+
+                    <label for="amount">Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="1"
+                        step="1"
+                        required
+                    >
+
+                    <!-- Quick Amount Buttons -->
+                    <div class="quick-amounts">
+                        <button type="button" data-amount="500">₹500</button>
+                        <button type="button" data-amount="1000">₹1,000</button>
+                        <button type="button" data-amount="5000">₹5,000</button>
+                        <button type="button" id="fullBalance">Full balance</button>
+                    </div>
+
+                    <p class="error-message" id="accountError" hidden>
+                        Account number is missing from the link.
+                    </p>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="withdrawDate">Date</label>
+                            <input type="date" id="withdrawDate" required>
+                        </div>
+
+                        <div>
+                            <label for="withdrawTime">Time</label>
+                            <input type="time" id="withdrawTime" required>
+                        </div>
+
+                    </div>
+
+                    <label for="paymentMode">Paid by</label>
+
+                    <select id="paymentMode">
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="Bank transfer">Bank transfer</option>
+                    </select>
+
+                    <label for="reason">
+                        Reason <span>(optional)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reason"
+                        placeholder="e.g. Medical expense"
+                        maxlength="100"
+                    >
+
+                    <p class="error-message" id="formError" hidden></p>
+
+                </form>
+
+            </section>
+
+            <!-- Summary -->
+            <section class="card summary-card">
+
+                <h2>Summary</h2>
+
+                <div class="summary-row">
+                    <span>Available balance</span>
+                    <strong id="summaryAvailable">₹0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Withdrawal</span>
+                    <strong class="withdraw-value" id="summaryWithdrawal">₹0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Charge</span>
+                    <strong id="summaryCharge">₹0</strong>
+                </div>
+
+                <div class="summary-row total">
+                    <span>Balance after</span>
+                    <strong id="balanceAfter">₹0</strong>
+                </div>
+
+                <button
+                    type="button"
+                    class="confirm-btn"
+                    id="confirmWithdraw"
+                >
+                    Confirm withdrawal
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelWithdraw"
+                >
+                    Cancel
+                </button>
+
+                <p class="note">
+                    The entry is added to the passbook with the next receipt number.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="withdraw.js"></script>
+
+</body>
+</html>

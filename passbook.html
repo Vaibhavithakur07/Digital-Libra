@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Pigmy - Passbook</title>
+
+    <link rel="stylesheet" href="passbook.css">
+    <link rel="stylesheet" href="sms.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <main class="page">
+
+        <!-- BACK TO DASHBOARD -->
+        <a href="dashboard.html" class="back">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to dashboard
+        </a>
+
+
+        <!-- CUSTOMER NOT FOUND -->
+        <section class="card not-found" id="notFound" hidden>
+
+            <h2>Customer not found</h2>
+
+            <p>Open a customer from the dashboard to see the passbook.</p>
+
+        </section>
+
+
+        <!-- MAIN PASSBOOK CONTENT -->
+        <div id="content" hidden>
+
+
+            <!-- =================================
+                 CUSTOMER HEADER
+            ================================== -->
+
+            <section class="hero">
+
+                <div>
+                    <h1 id="custName"></h1>
+                    <p id="custMeta"></p>
+                </div>
+
+                <div class="hero-balance">
+
+                    <span>Available Balance</span>
+
+                    <strong id="balanceTop"></strong>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 SUMMARY SECTION
+            ================================== -->
+
+            <section class="summary">
+
+                <div class="stat">
+
+                    <span>Total Deposited</span>
+
+                    <strong class="pos" id="sumDeposit"></strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span>Total Withdrawn</span>
+
+                    <strong class="neg" id="sumWithdraw"></strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <span>Total Entries</span>
+
+                    <strong id="sumCount"></strong>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 MAIN LAYOUT
+            ================================== -->
+
+            <div class="layout">
+
+
+                <!-- =================================
+                     LEFT SIDE - TRANSACTION HISTORY
+                ================================== -->
+
+                <section class="card ledger-card">
+
+                    <div class="ledger-heading">
+
+                        <div>
+                            <h2>Transaction History</h2>
+                            <p>View all customer deposits and withdrawals.</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRANSACTION TABLE -->
+
+                    <div class="table-wrap">
+
+                        <table class="ledger">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Deposit</th>
+                                    <th>Withdraw</th>
+                                    <th>Balance</th>
+                                    <th>Mode</th>
+                                    <th>Receipt</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="ledgerBody">
+
+                                <!-- Transactions loaded using passbook.js -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <p class="hint">
+                        Transaction history is maintained for account reference.
+                    </p>
+
+                </section>
+
+
+
+                <!-- =================================
+                     RIGHT SIDE - ACTIONS
+                ================================== -->
+
+                <aside class="side">
+
+
+                    <!-- =================================
+                         NEW DEPOSIT
+                    ================================== -->
+
+                    <section class="card">
+
+                        <h2>New Deposit</h2>
+
+
+                        <form id="depForm" novalidate>
+
+
+                            <label for="depAmount">
+                                Amount (₹)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="depAmount"
+                                inputmode="numeric"
+                                maxlength="7"
+                                autocomplete="off"
+                            >
+
+
+                            <!-- DATE AND TIME -->
+
+                            <div class="two">
+
+                                <div>
+
+                                    <label for="depDate">Date</label>
+
+                                    <input
+                                        type="date"
+                                        id="depDate"
+                                    >
+
+                                </div>
+
+
+                                <div>
+
+                                    <label for="depTime">Time</label>
+
+                                    <input
+                                        type="time"
+                                        id="depTime"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- PAYMENT MODE -->
+
+                            <label for="depMode">
+                                Received By
+                            </label>
+
+                            <select id="depMode">
+
+                                <option>Cash</option>
+                                <option>UPI</option>
+                                <option>Cheque</option>
+                                <option>Bank transfer</option>
+
+                            </select>
+
+
+
+                            <p
+                                class="form-msg"
+                                id="depMsg"
+                                role="alert"
+                                aria-live="polite"
+                            ></p>
+
+
+                            <button type="submit" class="btn btn-green">
+
+                                <i class="fa-solid fa-plus"></i>
+                                Save Deposit
+
+                            </button>
+
+                        </form>
+
+
+
+                        <!-- WITHDRAW BUTTON -->
+
+                        <button
+                            type="button"
+                            class="btn btn-red-outline"
+                            id="btnWithdrawToggle"
+                        >
+
+                            <i class="fa-solid fa-money-bill-transfer"></i>
+                            Withdraw
+
+                        </button>
+
+
+
+                        <!-- DOWNLOAD STATEMENT -->
+
+                        <button
+                            type="button"
+                            class="btn btn-outline"
+                            id="btnDownload"
+                        >
+
+                            <i class="fa-solid fa-download"></i>
+                            Download Statement
+
+                        </button>
+
+
+
+                        <!-- CLEAR PASSBOOK DATA -->
+
+                        <button
+                            type="button"
+                            class="btn-clear-passbook"
+                            id="clearPassbookBtn"
+                        >
+
+                            <i class="fa-solid fa-trash-can"></i>
+                            Clear Passbook Data
+
+                        </button>
+
+
+                    </section>
+
+
+
+                    <!-- =================================
+                         WITHDRAW PANEL
+                    ================================== -->
+
+                    <section class="card" id="wdPanel" hidden>
+
+                        <h2>Withdraw</h2>
+
+
+                        <form id="wdForm" novalidate>
+
+
+                            <label for="wdAmount">
+                                Amount (₹)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="wdAmount"
+                                inputmode="numeric"
+                                maxlength="9"
+                                autocomplete="off"
+                            >
+
+
+
+                            <!-- DATE AND TIME -->
+
+                            <div class="two">
+
+                                <div>
+
+                                    <label for="wdDate">Date</label>
+
+                                    <input
+                                        type="date"
+                                        id="wdDate"
+                                    >
+
+                                </div>
+
+
+                                <div>
+
+                                    <label for="wdTime">Time</label>
+
+                                    <input
+                                        type="time"
+                                        id="wdTime"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- PAYMENT MODE -->
+
+                            <label for="wdMode">
+                                Paid By
+                            </label>
+
+                            <select id="wdMode">
+
+                                <option>Cash</option>
+                                <option>UPI</option>
+                                <option>Cheque</option>
+                                <option>Bank transfer</option>
+
+                            </select>
+
+
+
+                            <!-- WITHDRAWAL REASON -->
+
+                            <label for="wdReason">
+                                Reason
+                            </label>
+
+                            <input
+                                type="text"
+                                id="wdReason"
+                                maxlength="80"
+                                placeholder="Optional"
+                                autocomplete="off"
+                            >
+
+
+
+                            <!-- BALANCE PREVIEW -->
+
+                            <div class="preview">
+
+                                <div>
+                                    <span>Available Balance</span>
+                                    <span id="pvAvail"></span>
+                                </div>
+
+
+                                <div>
+                                    <span>Withdrawal</span>
+                                    <span id="pvAmount">₹0</span>
+                                </div>
+
+
+                                <div class="pv-total">
+                                    <span>Balance After</span>
+                                    <span id="pvAfter"></span>
+                                </div>
+
+                            </div>
+
+
+
+                            <p
+                                class="form-msg"
+                                id="wdMsg"
+                                role="alert"
+                                aria-live="polite"
+                            ></p>
+
+
+
+                            <button
+                                type="submit"
+                                class="btn btn-red"
+                            >
+
+                                <i class="fa-solid fa-check"></i>
+                                Confirm Withdrawal
+
+                            </button>
+
+
+                        </form>
+
+                    </section>
+
+
+
+                    <!-- =================================
+                         CUSTOMER DETAILS
+                    ================================== -->
+
+                    <section class="card">
+
+                        <h2>Customer Details</h2>
+
+                        <dl class="details" id="details"></dl>
+
+                    </section>
+
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =================================
+         SMS / WHATSAPP RECEIPT POPUP
+    ================================== -->
+
+    <div class="sms-overlay" id="smsModal" hidden>
+
+        <div class="sms-box">
+
+
+            <button
+                type="button"
+                class="sms-close"
+                id="smsX"
+                aria-label="Close"
+            >
+                ✕
+            </button>
+
+
+            <h3 id="smsTitle"></h3>
+
+            <p class="sms-sub" id="smsSub"></p>
+
+
+            <input
+                id="smsPhone"
+                type="tel"
+                maxlength="10"
+                placeholder="10-digit mobile number"
+            >
+
+
+            <textarea
+                id="smsPreview"
+                rows="5"
+                readonly
+            ></textarea>
+
+
+            <select id="smsLang">
+
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="mr">मराठी</option>
+
+            </select>
+
+
+            <button
+                type="button"
+                class="sms-btn sms-send"
+                id="smsSend"
+            >
+                SEND SMS
+            </button>
+
+
+            <button
+                type="button"
+                class="sms-btn sms-wa"
+                id="smsWa"
+            >
+                SEND ON WHATSAPP
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================
+         JAVASCRIPT FILES
+    ================================== -->
+
+    <script src="passbook.js"></script>
+
+    <script src="sms.js"></script>
+
+
+    <!-- =================================
+         CLEAR PASSBOOK DATA FUNCTION
+    ================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const clearPassbookBtn =
+                document.getElementById("clearPassbookBtn");
+
+
+            if (clearPassbookBtn) {
+
+                clearPassbookBtn.addEventListener("click", function () {
+
+                    const confirmDelete = confirm(
+
+                        "WARNING!\n\n" +
+
+                        "Are you sure you want to clear ALL passbook transaction records?\n\n" +
+
+                        "This action cannot be undone.\n\n" +
+
+                        "Customer records will remain saved."
+
+                    );
+
+
+                    if (confirmDelete) {
+
+                        localStorage.removeItem("pigmy_transactions");
+
+                        alert(
+                            "Passbook transaction records have been cleared."
+                        );
+
+                        window.location.href = "dashboard.html";
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+
+</body>
+</html>

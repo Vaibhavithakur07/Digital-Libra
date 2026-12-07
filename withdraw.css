@@ -1,0 +1,329 @@
+
+/* =====================================
+   DIGITAL LIBRA - WITHDRAW PAGE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #08152c;
+    color: #f5f7fc;
+    min-height: 100vh;
+}
+
+.page {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 0;
+}
+
+/* Back Link */
+
+.back-link {
+    display: inline-block;
+    color: #83b6ff;
+    margin-bottom: 28px;
+    text-decoration: underline;
+    font-size: 15px;
+}
+
+.back-link:hover {
+    color: #f4c65b;
+}
+
+/* Header */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    margin-bottom: 22px;
+    border-radius: 20px;
+    background: linear-gradient(110deg, #244b88, #142747);
+    border: 1px solid #29446e;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.hero p {
+    color: #b8c9e5;
+    font-size: 15px;
+}
+
+.hero-balance {
+    text-align: right;
+}
+
+.hero-balance span {
+    display: block;
+    color: #bdcbe0;
+    margin-bottom: 8px;
+}
+
+.hero-balance strong {
+    color: #f6c34e;
+    font-size: 36px;
+}
+
+/* Main Layout */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+/* Cards */
+
+.card {
+    background: #101f3c;
+    border: 1px solid #263d63;
+    border-radius: 20px;
+    padding: 28px;
+}
+
+.card h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+/* Labels */
+
+label {
+    display: block;
+    color: #c2d0e5;
+    font-size: 14px;
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+label span {
+    color: #8da2c3;
+    font-weight: normal;
+}
+
+/* Inputs */
+
+input,
+select {
+    width: 100%;
+    height: 55px;
+    padding: 0 15px;
+    margin-bottom: 19px;
+
+    border: 1px solid #29436d;
+    border-radius: 12px;
+
+    background: #122647;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+}
+
+input::placeholder {
+    color: #8798b3;
+}
+
+input:focus,
+select:focus {
+    border-color: #e5b849;
+    box-shadow: 0 0 0 3px rgba(229, 184, 73, 0.1);
+}
+
+input[type="date"],
+input[type="time"] {
+    color-scheme: dark;
+}
+
+/* Quick Amount */
+
+.quick-amounts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: -8px 0 20px;
+}
+
+.quick-amounts button {
+    padding: 11px 15px;
+    border: 1px solid #30476d;
+    border-radius: 25px;
+    background: #102443;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.quick-amounts button:hover {
+    background: #284e82;
+    border-color: #e5b849;
+}
+
+/* Date and Time */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+/* Summary */
+
+.summary-card h2 {
+    margin-bottom: 27px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 0;
+    border-bottom: 1px solid #263b5d;
+    font-size: 15px;
+}
+
+.summary-row span {
+    color: #d1daea;
+}
+
+.summary-row strong {
+    font-weight: 500;
+}
+
+.withdraw-value {
+    color: #ff647b;
+}
+
+.summary-row.total {
+    border-bottom: none;
+    padding-top: 22px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.summary-row.total strong {
+    font-size: 22px;
+}
+
+/* Buttons */
+
+.confirm-btn,
+.cancel-btn {
+    width: 100%;
+    height: 56px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.confirm-btn {
+    margin-top: 18px;
+    border: 1px solid #a32d51;
+    background: #721b3c;
+    color: #ffffff;
+}
+
+.confirm-btn:hover:not(:disabled) {
+    background: #a4264e;
+    transform: translateY(-2px);
+}
+
+.confirm-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.cancel-btn {
+    margin-top: 14px;
+    border: 1px solid #30476d;
+    background: transparent;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background: #1c3153;
+}
+
+/* Messages */
+
+.error-message {
+    color: #ff647b;
+    font-size: 13px;
+    margin: -8px 0 17px;
+}
+
+.error-message[hidden] {
+    display: none;
+}
+
+/* Note */
+
+.note {
+    margin-top: 20px;
+    color: #a9bddc;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .page {
+        width: 92%;
+        padding: 22px 0;
+    }
+
+    .hero {
+        padding: 22px;
+        align-items: flex-start;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero-balance strong {
+        font-size: 25px;
+    }
+
+    .hero-balance span {
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .summary-row {
+        font-size: 14px;
+    }
+}

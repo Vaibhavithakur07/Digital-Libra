@@ -1,0 +1,271 @@
+
+/* =================================
+   DIGITAL LIBRA - SMS POPUP DESIGN
+================================= */
+
+.sms-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(3, 10, 25, 0.85);
+  backdrop-filter: blur(7px);
+}
+
+.sms-overlay[hidden] {
+  display: none;
+}
+
+/* Main Popup */
+
+.sms-box {
+  position: relative;
+
+  width: 100%;
+  max-width: 450px;
+
+  background: #101d38;
+  border: 1px solid #263c62;
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+
+  animation: smsOpen 0.25s ease;
+}
+
+@keyframes smsOpen {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+
+.sms-header {
+  padding: 25px 25px 20px;
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    #244a86,
+    #142746
+  );
+
+  border-bottom: 1px solid #344d74;
+}
+
+.sms-icon {
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: #f7c65b;
+  font-size: 27px;
+}
+
+.sms-header h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.sms-header p {
+  margin: 9px 0 0;
+  color: #c1cde2;
+  font-size: 13px;
+}
+
+/* Close Button */
+
+.sms-close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: white;
+  font-size: 23px;
+
+  cursor: pointer;
+}
+
+.sms-close:hover {
+  background: #dc4545;
+}
+
+/* Form Content */
+
+.sms-content {
+  padding: 24px;
+}
+
+.sms-content label {
+  display: block;
+
+  margin-bottom: 8px;
+  color: #c5d1e5;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sms-content input,
+.sms-content textarea,
+.sms-content select {
+  display: block;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 13px 14px;
+  margin-bottom: 17px;
+
+  border: 1px solid #30466c;
+  border-radius: 11px;
+
+  background: #172949;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+}
+
+.sms-content input:focus,
+.sms-content textarea:focus,
+.sms-content select:focus {
+  border-color: #e8b94f;
+  box-shadow: 0 0 0 3px rgba(232, 185, 79, 0.12);
+}
+
+.sms-content input::placeholder,
+.sms-content textarea::placeholder {
+  color: #8798b3;
+}
+
+.sms-content textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Buttons */
+
+.sms-btn {
+  display: block;
+
+  width: 100%;
+  padding: 15px;
+
+  margin-top: 12px;
+
+  border: none;
+  border-radius: 11px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.sms-send {
+  background: #245fba;
+  color: #ffffff;
+}
+
+.sms-send:hover {
+  background: #3477dc;
+  transform: translateY(-2px);
+}
+
+.sms-wa {
+  background: #078c50;
+  color: #ffffff;
+}
+
+.sms-wa:hover {
+  background: #0aa763;
+  transform: translateY(-2px);
+}
+
+.sms-btn:active {
+  transform: scale(0.98);
+}
+
+.sms-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Footer */
+
+.sms-footer {
+  padding: 13px;
+
+  text-align: center;
+
+  background: #0c172c;
+  border-top: 1px solid #263c62;
+
+  color: #899bb7;
+  font-size: 11px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+
+  .sms-overlay {
+    padding: 12px;
+  }
+
+  .sms-box {
+    max-width: 100%;
+    border-radius: 15px;
+  }
+
+  .sms-header {
+    padding: 22px 15px;
+  }
+
+  .sms-content {
+    padding: 18px;
+  }
+
+  .sms-header h2 {
+    font-size: 19px;
+  }
+
+}

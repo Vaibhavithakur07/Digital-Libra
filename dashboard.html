@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Pigmy | Dashboard</title>
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         MAIN LAYOUT
+    =========================================== -->
+
+    <div class="layout">
+
+
+        <!-- ==========================================
+             LEFT SIDEBAR
+        =========================================== -->
+
+        <aside class="sidebar">
+
+            <!-- LOGO -->
+
+            <div class="logo">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Digital Pigmy</span>
+            </div>
+
+
+            <!-- LOGGED-IN USER PROFILE -->
+
+            <div class="profile-section">
+
+                <button
+                    type="button"
+                    class="profile-btn"
+                    id="profileBtn"
+                    aria-expanded="false"
+                    aria-controls="profileDropdown"
+                >
+
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+
+                        <span id="loginName">Admin</span>
+
+                        <small>My Account</small>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+                </button>
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <h3>Account Details</h3>
+
+                    <div class="profile-detail">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <span id="profileName">Admin</span>
+
+                    </div>
+
+                    <div class="profile-detail">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <span id="profileEmail">admin@example.com</span>
+
+                    </div>
+
+                    <hr>
+
+                    <button type="button" id="dropdownLogout">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                        Log out
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SIDEBAR NAVIGATION -->
+
+            <nav class="sidebar-menu" aria-label="Main navigation">
+
+                <a href="dashboard.html" class="menu-link active">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                <a href="add-customer.html" class="menu-link">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    <span>Add Customer</span>
+
+                </a>
+
+
+                <a href="passbook.html" class="menu-link" id="passbookLink">
+
+                    <i class="fa-solid fa-book"></i>
+
+                    <span>Passbook</span>
+
+                </a>
+
+            </nav>
+
+
+
+            <!-- SIDEBAR LOGOUT -->
+
+            <div class="sidebar-bottom">
+
+                <button
+                    type="button"
+                    class="logout-link"
+                    id="logoutButton"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Log out</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- ==========================================
+             MAIN DASHBOARD CONTENT
+        =========================================== -->
+
+        <main class="content">
+
+
+            <!-- ==========================================
+                 TOP HEADER
+            =========================================== -->
+
+            <header class="top-bar">
+
+                <div class="page-heading">
+
+                    <h1 id="pageTitle">Dashboard</h1>
+
+                    <p>
+                        Manage your Pigmy collection and customer accounts.
+                    </p>
+
+                </div>
+
+
+                <!-- ADD CUSTOMER BUTTON -->
+
+                <a href="add-customer.html" class="add-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Customer
+
+                </a>
+
+            </header>
+
+
+
+            <!-- ==========================================
+                 DASHBOARD STATISTICS
+            =========================================== -->
+
+            <section class="stats-grid">
+
+
+                <!-- CARD 1: TODAY'S COLLECTION -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon blue">
+
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                        </div>
+
+                        <span class="stat-label">
+                            Today's Collection
+                        </span>
+
+                    </div>
+
+                    <h2 id="todayTotal">₹0</h2>
+
+                    <p class="stat-description">
+                        Total collection received today
+                    </p>
+
+                </div>
+
+
+
+                <!-- CARD 2: TOTAL BALANCE -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon gold">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                        </div>
+
+                        <span class="stat-label">
+                            Total Balance
+                        </span>
+
+                    </div>
+
+                    <h2 id="totalBalance">₹0</h2>
+
+                    <p class="stat-description">
+                        Combined customer account balance
+                    </p>
+
+                </div>
+
+
+
+                <!-- CARD 3: TOTAL CUSTOMERS -->
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon green">
+
+                            <i class="fa-solid fa-users"></i>
+
+                        </div>
+
+                        <span class="stat-label">
+                            Total Customers
+                        </span>
+
+                    </div>
+
+                    <h2 id="collectedCount">0</h2>
+
+                    <p class="stat-description">
+                        Registered customer accounts
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ==========================================
+                 CUSTOMER TABLE
+            =========================================== -->
+
+            <section class="customer-section">
+
+                <div class="table-container">
+
+                    <table class="customer-table">
+
+                        <!-- TABLE HEADING -->
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Account No.</th>
+
+                                <th>Customer Name</th>
+
+                                <th>Mobile Number</th>
+
+                                <th>Total Balance</th>
+
+                                <th>Today's Deposit</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <!-- CUSTOMER DATA -->
+
+                        <tbody id="customerTableBody">
+
+                            <!-- Records loaded dynamically through dashboard.js -->
+
+                        </tbody>
+
+                    </table>
+
+
+                    <!-- EMPTY CUSTOMER MESSAGE -->
+
+                    <div
+                        class="empty-message"
+                        id="emptyMessage"
+                        style="display: none;"
+                    >
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <p>No customer records found.</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==========================================
+                 FOOTER
+            =========================================== -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    © 2026 Digital Pigmy. All rights reserved.
+                </p>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         DASHBOARD JAVASCRIPT
+    =========================================== -->
+
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>
