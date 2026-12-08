@@ -5,16 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Google Search Console verification -->
+    <meta name="google-site-verification" content="PASTE_YOUR_CODE_HERE">
+
+    <meta name="description" content="Digital Libra is a daily collection record system for its authorized users.">
+
     <title>Digital Libra | Login</title>
 
     <link rel="stylesheet" href="login.css">
 
     <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -22,27 +23,16 @@
     <main class="login-page">
 
         <!-- BACKGROUND DECORATIONS -->
-
         <div class="background-glow glow-one"></div>
         <div class="background-glow glow-two"></div>
 
-
-        <!-- ======================================
-             LEFT BRANDING SECTION
-        ======================================= -->
-
+        <!-- LEFT BRANDING SECTION -->
         <section class="brand-panel">
-
             <div class="brand-content">
-
-                <!-- BRAND LOGO -->
 
                 <div class="brand-logo">
                     <i class="fa-solid fa-indian-rupee-sign"></i>
                 </div>
-
-
-                <!-- BRAND NAME -->
 
                 <h1>Digital <span>Libra</span></h1>
 
@@ -52,56 +42,40 @@
                     Smart Collections. Simple Records.
                 </p>
 
-
                 <!-- FEATURE HIGHLIGHTS -->
-
                 <div class="features">
 
                     <div class="feature-item">
-
                         <div class="feature-icon">
                             <i class="fa-solid fa-coins"></i>
                         </div>
-
                         <div>
                             <h3>Daily Collection Management</h3>
                             <p>Manage daily deposits with ease.</p>
                         </div>
-
                     </div>
 
-
                     <div class="feature-item">
-
                         <div class="feature-icon">
                             <i class="fa-solid fa-users"></i>
                         </div>
-
                         <div>
                             <h3>Customer Account Tracking</h3>
                             <p>Keep customer records organized.</p>
                         </div>
-
                     </div>
 
-
                     <div class="feature-item">
-
                         <div class="feature-icon">
                             <i class="fa-solid fa-book-open"></i>
                         </div>
-
                         <div>
                             <h3>Digital Passbook</h3>
                             <p>Access transaction details easily.</p>
                         </div>
-
                     </div>
 
                 </div>
-
-
-                <!-- BRAND FOOTER -->
 
                 <div class="brand-footer">
                     <i class="fa-solid fa-shield-halved"></i>
@@ -109,157 +83,79 @@
                 </div>
 
             </div>
-
         </section>
 
-
-
-        <!-- ======================================
-             RIGHT LOGIN SECTION
-        ======================================= -->
-
+        <!-- RIGHT LOGIN SECTION -->
         <section class="form-panel">
-
             <div class="login-card">
 
-
-                <!-- LOGIN HEADING -->
-
                 <div class="login-heading">
-
                     <div class="welcome-icon">
                         <i class="fa-solid fa-lock"></i>
                     </div>
-
                     <h2>Welcome Back</h2>
-
                     <p>Sign in to access your Digital Libra account.</p>
-
                 </div>
 
-
-
                 <!-- LOGIN FORM -->
-
-                <form id="loginForm" novalidate>
-
-
-                    <!-- EMAIL -->
+                <form id="loginForm" method="post" novalidate>
 
                     <div class="form-group">
-
                         <label for="email">Email Address</label>
-
                         <div class="input-wrap">
-
                             <i class="fa-solid fa-envelope input-icon"></i>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
+                            <input type="email" id="email" name="email"
                                 placeholder="Enter your email address"
-                                autocomplete="email"
-                            >
-
+                                autocomplete="email">
                         </div>
-
                     </div>
 
-
-
-                    <!-- PASSWORD -->
-
                     <div class="form-group">
-
                         <label for="password">Password</label>
-
                         <div class="input-wrap password-wrap">
-
                             <i class="fa-solid fa-lock input-icon"></i>
-
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
+                            <input type="password" id="password" name="password"
                                 placeholder="Enter your password"
-                                autocomplete="current-password"
-                            >
-
-                            <button
-                                type="button"
-                                class="toggle-pass"
-                                id="togglePass"
-                                aria-label="Show password"
-                            >
+                                autocomplete="current-password">
+                            <button type="button" class="toggle-pass" id="togglePass"
+                                aria-label="Show password">
                                 Show
                             </button>
-
                         </div>
-
                     </div>
 
-
-
-                    <!-- ERROR MESSAGE -->
-
-                    <p
-                        class="error"
-                        id="errorMsg"
-                        role="alert"
-                        aria-live="polite"
-                    ></p>
-
-
-
-                    <!-- LOGIN BUTTON -->
+                    <p class="error" id="errorMsg" role="alert" aria-live="polite"></p>
 
                     <button type="submit" class="login-btn">
-
                         <span>Log in</span>
-
                         <i class="fa-solid fa-arrow-right"></i>
-
                     </button>
 
-
-
-                    <!-- FORGOT PASSWORD -->
-
                     <div class="forgot-section">
-
                         <a href="forgot-password.html" class="forgot">
                             Forgot password?
                         </a>
-
                     </div>
-
 
                 </form>
 
-
-
-                <!-- ACCESS NOTE -->
-
                 <div class="security-note">
-
                     <i class="fa-solid fa-shield-halved"></i>
-
                     <span>Authorized users only</span>
-
                 </div>
 
+                <!-- SITE INFORMATION -->
+                <p class="site-info" style="margin-top: 16px; text-align: center; font-size: 13px;">
+                    Digital Libra is a collection record system run by YOUR_NAME.<br>
+                    Contact: YOUR_EMAIL
+                </p>
 
             </div>
-
         </section>
 
     </main>
 
-
-
     <!-- LOGIN JAVASCRIPT -->
-
     <script src="login.js"></script>
 
 </body>
