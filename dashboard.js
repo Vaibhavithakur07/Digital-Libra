@@ -41,7 +41,7 @@
       loginTime <= 0
     ) {
       clearSession();
-      window.location.replace("login.html");
+      window.location.replace("index.html");
       return false;
     }
 
@@ -53,7 +53,7 @@
 
       alert("Your session has expired. Please login again.");
 
-      window.location.replace("login.html");
+      window.location.replace("index.html");
 
       return false;
     }
@@ -169,11 +169,10 @@
 
     clearSession();
 
-    window.location.replace("login.html");
+    window.location.replace("index.html");
 
   }
 
-  // Sidebar logout button.
   const logoutButton = $("logoutButton");
 
   if (logoutButton) {
