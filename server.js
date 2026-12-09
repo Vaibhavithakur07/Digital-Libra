@@ -1,65 +1,189 @@
+
+/* ==========================================
+   DIGITAL LIBRA - SMS BACKEND SERVER
+   Fast2SMS API Integration
+========================================== */
+
 require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
 
 const app = express();
-app.use(express.json());
-app.use(cors()); // allows the passbook page on any local port (use only on your own PC)
+
+app.use(express.json({ limit: "20kb" }));
+
+app.use(cors());
+
+// ---------- API KEY CHECK ----------
 
 if (!process.env.FAST2SMS_KEY) {
-  console.error("Missing FAST2SMS_KEY. Check that the .env file is in this folder and is not named .env.txt");
+
+  console.error(
+    "ERROR: FAST2SMS_KEY missing. Check your .env file."
+  );
+
   process.exit(1);
+
 }
 
-// Health check: open http://localhost:3000 in the browser
+// ---------- HEALTH CHECK ----------
+
 app.get("/", (req, res) => {
-  res.send("SMS server is running");
+
+  res.json({
+    success: true,
+    message: "Digital Libra SMS server is running."
+  });
+
 });
 
-app.post("/send-sms", async (req, res) => {
-  const phone = String(req.body.phone || "").replace(/\D/g, "").slice(-10);
+// ---------- SEND SMS API ----------
+
+app.post("/api/send-sms", async (req, res) => {
+
+  const phone = String(req.body.phone || "")
+    .replace(/\D/g, "")
+    .slice(-10);
+
   const message = String(req.body.message || "").trim();
 
-  console.log("SMS request for +91 " + phone);
+  console.log("SMS request received for:", phone);
 
+  // Validate mobile number
   if (!/^[6-9]\d{9}$/.test(phone)) {
-    return res.status(400).json({ ok: false, error: "Invalid mobile number" });
+
+    return res.status(400).json({
+      success: false,
+      message: "Invalid Indian mobile number."
+    });
+
   }
+
+  // Validate message
   if (!message || message.length > 500) {
-    return res.status(400).json({ ok: false, error: "Invalid message" });
+
+    return res.status(400).json({
+      success: false,
+      message: "Message must contain 1 to 500 characters."
+    });
+
   }
 
   try {
-    const r = await fetch("https://www.fast2sms.com/dev/bulkV2", {
-      method: "POST",
-      headers: {
-        authorization: process.env.FAST2SMS_KEY,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ route: "q", message: message, numbers: phone })
+
+    // ---------- FAST2SMS REQUEST ----------
+
+    const response = await fetch(
+      "https://www.fast2sms.com/dev/bulkV2",
+      {
+        method: "POST",
+
+        headers: {
+          authorization: process.env.FAST2SMS_KEY,
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+          route: "q",
+
+          message: message,
+
+          numbers: phone
+
+        })
+
+      }
+    );
+
+    // Read provider response
+    const data = await response.json();
+
+    console.log(
+      "Fast2SMS Response:",
+      JSON.stringify(data)
+    );
+
+    // ---------- SUCCESS CHECK ----------
+
+    if (response.ok && data.return === true) {
+
+      return res.status(200).json({
+
+        success: true,
+
+        message: "SMS request accepted by Fast2SMS.",
+
+        providerResponse: data
+
+      });
+
+    }
+
+    // ---------- PROVIDER ERROR ----------
+
+    const reason = Array.isArray(data.message)
+      ? data.message.join(", ")
+      : data.message;
+
+    return res.status(502).json({
+
+      success: false,
+
+      message: reason ||
+        data.error ||
+        "SMS provider rejected the request."
+
     });
-    const data = await r.json();
-    console.log("Fast2SMS replied:", JSON.stringify(data));
 
-    if (data.return === true) return res.json({ ok: true });
+  } catch (error) {
 
-    const reason = Array.isArray(data.message) ? data.message[0] : data.message;
-    res.status(502).json({ ok: false, error: reason || "SMS provider error" });
-  } catch (err) {
-    console.error("Could not reach Fast2SMS:", err.message);
-    res.status(500).json({ ok: false, error: "Could not reach SMS provider" });
+    console.error(
+      "Fast2SMS Error:",
+      error.message
+    );
+
+    return res.status(500).json({
+
+      success: false,
+
+      message: "Unable to connect to SMS provider."
+
+    });
+
   }
+
 });
 
-const server = app.listen(3000, () => {
-  console.log("SMS server running on http://localhost:3000");
+// ---------- START SERVER ----------
+
+const PORT = process.env.PORT || 3000;
+
+const server = app.listen(PORT, () => {
+
+  console.log(
+    `Digital Libra SMS server running on port ${PORT}`
+  );
+
 });
 
-server.on("error", (err) => {
-  if (err.code === "EADDRINUSE") {
-    console.error("Port 3000 is already in use. Close the other terminal running node server.js, then try again.");
+// ---------- SERVER ERROR ----------
+
+server.on("error", (error) => {
+
+  if (error.code === "EADDRINUSE") {
+
+    console.error(
+      `Port ${PORT} is already in use.`
+    );
+
   } else {
-    console.error(err);
+
+    console.error(error);
+
   }
+
   process.exit(1);
+
 });

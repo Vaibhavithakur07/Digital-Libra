@@ -1,4 +1,3 @@
-
 /* =================================
    DIGITAL LIBRA - SMS POPUP DESIGN
 ================================= */
@@ -30,11 +29,13 @@
   width: 100%;
   max-width: 450px;
 
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+
   background: #101d38;
   border: 1px solid #263c62;
   border-radius: 20px;
-
-  overflow: hidden;
 
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
 
@@ -179,6 +180,36 @@
   line-height: 1.6;
 }
 
+/* SMS Status Message */
+
+.sms-status {
+  margin: 0 0 4px;
+  padding: 11px 14px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.sms-status:empty {
+  display: none;
+}
+
+.sms-status.success {
+  background: rgba(7, 140, 80, 0.15);
+  border-color: #078c50;
+  color: #7ee2b0;
+}
+
+.sms-status.error {
+  background: rgba(220, 69, 69, 0.15);
+  border-color: #dc4545;
+  color: #ff9a9a;
+}
+
 /* Buttons */
 
 .sms-btn {
@@ -266,6 +297,13 @@
 
   .sms-header h2 {
     font-size: 19px;
+  }
+
+  /* 16px stops iPhones zooming in when a field is tapped */
+  .sms-content input,
+  .sms-content textarea,
+  .sms-content select {
+    font-size: 16px;
   }
 
 }

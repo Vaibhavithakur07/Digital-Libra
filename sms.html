@@ -1,10 +1,9 @@
-
 <!-- SMS / WhatsApp Receipt Popup -->
 <div class="sms-overlay" id="smsModal" hidden>
 
   <div class="sms-box">
 
-    <button type="button" class="sms-close" id="smsX">
+    <button type="button" class="sms-close" id="smsX" aria-label="Close">
       &times;
     </button>
 
@@ -21,6 +20,7 @@
         type="tel"
         id="smsPhone"
         maxlength="10"
+        inputmode="numeric"
         placeholder="Enter 10-digit mobile number"
       >
 
@@ -38,6 +38,8 @@
         <option value="hi">Hindi</option>
         <option value="mr">Marathi</option>
       </select>
+
+      <div id="smsStatus" class="sms-status" role="status" aria-live="polite"></div>
 
       <button type="button" class="sms-btn sms-send" id="smsSend">
         SEND SMS
